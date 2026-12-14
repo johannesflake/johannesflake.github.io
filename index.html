@@ -75,6 +75,8 @@
     margin-right:0.3em;
   }
   small {display: none;}
+  .filtered {display:inline-block; transition: opacity 0.5s ease;}
+  .filtered.inactive {transition: opacity 0.5s ease; opacity: 0.4; filter: grayscale(50%);}
   
   
   /* big screen */
@@ -350,19 +352,20 @@ for (var i=0; i<10; ++i)  {
 document.querySelector(".box:first-child .h1").appendChild(el);
 document.addEventListener('click', (event) => {
   const check = event.target.closest('.check');
+  const strChecked = "[*]";
   if (check)  {
-    const b = check.innerHTML == "[x]";
+    const b = check.innerHTML == strChecked;
     document.querySelectorAll('.check').forEach(el => {
       el.innerHTML = "[ ]";
     });
-    check.innerHTML = b ? "[ ]" : "[x]";
+    check.innerHTML = b ? "[ ]" : strChecked;
     const tags = Array.from(document.querySelectorAll('.check'))
-      .filter(el => el.textContent.includes('[x]'))
+      .filter(el => el.textContent.includes(strChecked))
       .map(el => el.dataset.tag);
     document.querySelectorAll(".filtered").forEach(el => {
       const show = tags.length == 0 || tags.some(tag => el.dataset.filter.includes(tag));
-      el.style.filter = show ? "none" : "grayscale(50%)";
-      el.style.opacity = show ? 1 : 0.4;
+      el.classList.add("inactive");
+      if (show) window.setTimeout(()=>el.classList.remove("inactive"), 200);
     });
   }
 });

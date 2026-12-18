@@ -75,8 +75,10 @@
     margin-right:0.3em;
   }
   small {display: none;}
-  .filtered {display:inline-block; transition: opacity 0.5s ease;}
-  .filtered.inactive {transition: opacity 0.5s ease; opacity: 0.4; filter: grayscale(50%);}
+  .filtered {display:inline-block; 
+    transition: opacity 0.5s ease, filter 0.5s ease;}
+  .filtered.inactive { 
+    opacity: 0.4; filter: grayscale(50%);}
   
   
   /* big screen */
@@ -152,7 +154,6 @@ I am interested in representation theory, tensor categories, and related areas.
 
 --
 
-Some things I have worked on:
 [x] <small>rep</small> representations of finite groups, algebraic (super)groups, Lie (super)algebras
 [x] <small>tcp</small> (incompressible) tensor categories in positive characteristics
 [x] <small>int</small> diagrammatic tensor categories, interpolation categories, abelian envelopes
@@ -365,7 +366,7 @@ document.addEventListener('click', (event) => {
     document.querySelectorAll(".filtered").forEach(el => {
       const show = tags.length == 0 || tags.some(tag => el.dataset.filter.includes(tag));
       el.classList.add("inactive");
-      if (show) window.setTimeout(()=>el.classList.remove("inactive"), 200);
+      if (show) window.setTimeout(()=>el.classList.remove("inactive"), 500);
     });
   }
 });
